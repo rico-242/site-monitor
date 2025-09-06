@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Details</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --container-bg: #2b2b2b;
+            --header-color: #3d3d3d;
+            --font-color: #e0e0e0;
+            --border-color: #444;
+            --accent-color: #007bff;
+            --online-color: #28a745;
+            --offline-color: #dc3545;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--font-color);
+            margin: 0;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--container-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--header-color);
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .back-link {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 1.5rem;
+        }
+        
+        .back-link:hover {
+            color: white;
+        }
+
+        header h1 { margin: 0; }
+        main { padding: 1.5rem; }
+
+        .chart-container {
+            margin-bottom: 2rem;
+            background: #333;
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        #history-log {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        #history-log li {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #history-log li:last-child {
+            border-bottom: none;
+        }
+
+        .status-online { color: var(--online-color); }
+        .status-offline { color: var(--offline-color); }
+        .timestamp { color: #aaa; font-size: 0.9em; }
+        .ip-type { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="/" class="back-link" title="Back to Dashboard">←</a>
+            <h1 id="server-name">Loading...</h1>
+        </header>
+        <main>
+            <h2>Latency Graph (Last 7 Days)</h2>
+            <div class="chart-container">
+                <canvas id="latencyChart"></canvas>
+            </div>
+            
+            <h2>Status History Log</h2>
+            <ul id="history-log">
+                </ul>
+        </main>
+    </div>
+
+<script>
+    const serverNameEl = document.getElementById('server-name');
+    const historyLogEl = document.getElementById('history-log');
+    const chartCanvas = document.getElementById('latencyChart');
+    let latencyChart;
+
+    function formatTimestamp(isoString) {
+        const date = new Date(isoString);
+        return date.toLocaleString();
+    }
+
+    async function loadHistory() {
+        const params = new URLSearchParams(window.location.search);
+        const serverName = params.get('server');
+
+        if (!serverName) {
+            serverNameEl.textContent = "No Server Specified";
+            return;
+        }
+        
+        serverNameEl.textContent = serverName;
+
+        try {
+            const response = await fetch(`/api/server_history?name=${encodeURIComponent(serverName)}`);
+            const history = await response.json();
+            
+            if (history.length === 0) {
+                historyLogEl.innerHTML = '<li>No history data available for the last 7 days.</li>';
+                return;
+            }
+
+            // Reverse the log to show most recent first
+            history.slice().reverse().forEach(entry => {
+                const [ipType, status, latency, timestamp] = entry;
+                const li = document.createElement('li');
+                
+                let statusText = status === 'online' 
+                    ? `ONLINE <span style="color: #aaa;">(${latency} ms)</span>` 
+                    : 'OFFLINE';
+                
+                li.innerHTML = `
+                    <div>
+                        <span class="ip-type">${ipType}</span> is <span class="status-${status}">${statusText}</span>
+                    </div>
+                    <span class="timestamp">${formatTimestamp(timestamp)}</span>
+                `;
+                historyLogEl.appendChild(li);
+            });
+            
+            renderChart(history);
+
+        } catch (error) {
+            console.error("Failed to load server history:", error);
+            historyLogEl.innerHTML = '<li>Error loading history data.</li>';
+        }
+    }
+    
+    function renderChart(history) {
+        const lanData = history
+            .filter(e => e[0] === 'LAN' && e[1] === 'online')
+            .map(e => ({ x: new Date(e[3]), y: e[2] }));
+
+        const wanData = history
+            .filter(e => e[0] === 'WAN' && e[1] === 'online')
+            .map(e => ({ x: new Date(e[3]), y: e[2] }));
+            
+        if (latencyChart) {
+            latencyChart.destroy();
+        }
+
+        latencyChart = new Chart(chartCanvas, {
+            type: 'line',
+            data: {
+                datasets: [
+                    {
+                        label: 'LAN Latency (ms)',
+                        data: lanData,
+                        borderColor: 'rgb(54, 162, 235)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                        stepped: true,
+                    },
+                    {
+                        label: 'WAN Latency (ms)',
+                        data: wanData,
+                        borderColor: 'rgb(255, 99, 132)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                        stepped: true,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        type: 'time',
+                        time: { unit: 'day' },
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        ticks: { color: 'white' }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                         ticks: { color: 'white' }
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: 'white' } }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadHistory);
+</script>
+</body>
+</html>

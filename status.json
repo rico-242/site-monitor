@@ -1,0 +1,821 @@
+{
+    "last_updated": "2025-09-05 18:20:40 UTC",
+    "regions": {
+        "Nassau / New Providence": [
+            {
+                "Name": "Boyd Road",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.071,
+                    -77.373
+                ]
+            },
+            {
+                "Name": "Cable Beach",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.074,
+                    -77.408
+                ]
+            },
+            {
+                "Name": "Carmicheal",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.011,
+                    -77.38
+                ]
+            },
+            {
+                "Name": "Charles Saunders",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.045,
+                    -77.362
+                ]
+            },
+            {
+                "Name": "Coral Harbour",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.004,
+                    -77.456
+                ]
+            },
+            {
+                "Name": "Cowpen",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.019,
+                    -77.394
+                ]
+            },
+            {
+                "Name": "Down Town",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.077,
+                    -77.342
+                ]
+            },
+            {
+                "Name": "East Bay",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.075,
+                    -77.318
+                ]
+            },
+            {
+                "Name": "East Street",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.055,
+                    -77.339
+                ]
+            },
+            {
+                "Name": "Farrington Road",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.064,
+                    -77.365
+                ]
+            },
+            {
+                "Name": "Fox Hill",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.059,
+                    -77.292
+                ]
+            },
+            {
+                "Name": "Marathon Mall",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.048,
+                    -77.33
+                ]
+            },
+            {
+                "Name": "Miami Street",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.044,
+                    -77.35
+                ]
+            },
+            {
+                "Name": "Paradise Island",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.084,
+                    -77.321
+                ]
+            },
+            {
+                "Name": "Prince Charles",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.049,
+                    -77.3
+                ]
+            },
+            {
+                "Name": "Robinson Road",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.059,
+                    -77.351
+                ]
+            },
+            {
+                "Name": "South West Plaza",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.015,
+                    -77.412
+                ]
+            },
+            {
+                "Name": "Ultra-East Street South",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.04,
+                    -77.342
+                ]
+            },
+            {
+                "Name": "Ultra-Faith Avenue",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.021,
+                    -77.375
+                ]
+            },
+            {
+                "Name": "Ultra-Fire Trail",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.02,
+                    -77.409
+                ]
+            },
+            {
+                "Name": "Ultra-Ida Street",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.051,
+                    -77.351
+                ]
+            },
+            {
+                "Name": "Ultra-Kemp Road",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.07,
+                    -77.324
+                ]
+            },
+            {
+                "Name": "Ultra-Kennedy Sub",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.03,
+                    -77.383
+                ]
+            },
+            {
+                "Name": "Ultra-Mackey Street",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.066,
+                    -77.326
+                ]
+            },
+            {
+                "Name": "Ultra-Market Street",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.067,
+                    -77.343
+                ]
+            },
+            {
+                "Name": "Ultra-Nassau Village",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.034,
+                    -77.332
+                ]
+            },
+            {
+                "Name": "Ultra-Quakoo Street",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.058,
+                    -77.358
+                ]
+            },
+            {
+                "Name": "Ultra-Seagrape",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.036,
+                    -77.361
+                ]
+            },
+            {
+                "Name": "Village Road",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.058,
+                    -77.311
+                ]
+            },
+            {
+                "Name": "Wulff Road",
+                "region": "Nassau / New Providence",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.06,
+                    -77.335
+                ]
+            }
+        ],
+        "Grand Bahama": [
+            {
+                "Name": "Freeport-8 Mile Rock",
+                "region": "Grand Bahama",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.529,
+                    -78.798
+                ]
+            },
+            {
+                "Name": "Freeport-Baloa Rd",
+                "region": "Grand Bahama",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.538,
+                    -78.682
+                ]
+            },
+            {
+                "Name": "Freeport-Coral Rd",
+                "region": "Grand Bahama",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.514,
+                    -78.663
+                ]
+            },
+            {
+                "Name": "Freeport-DownTown",
+                "region": "Grand Bahama",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.525,
+                    -78.7
+                ]
+            },
+            {
+                "Name": "Freeport-East Sunrise",
+                "region": "Grand Bahama",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.533,
+                    -78.635
+                ]
+            },
+            {
+                "Name": "Freeport-West End",
+                "region": "Grand Bahama",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.685,
+                    -78.978
+                ]
+            }
+        ],
+        "Abaco": [
+            {
+                "Name": "Abaco - Sandy Point",
+                "region": "Abaco",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.001,
+                    -77.395
+                ]
+            },
+            {
+                "Name": "Abaco - Treasure Cay",
+                "region": "Abaco",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.662,
+                    -77.291
+                ]
+            },
+            {
+                "Name": "Abaco-Central Pines",
+                "region": "Abaco",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    26.51,
+                    -77.08
+                ]
+            },
+            {
+                "Name": "Grand Cay",
+                "region": "Abaco",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    27.228,
+                    -78.33
+                ]
+            }
+        ],
+        "Eleuthera": [
+            {
+                "Name": "Eleuthera - Governors Harbor",
+                "region": "Eleuthera",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.195,
+                    -76.245
+                ]
+            },
+            {
+                "Name": "Eleuthera - Green Castle",
+                "region": "Eleuthera",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.892,
+                    -76.142
+                ]
+            },
+            {
+                "Name": "Eleuthera - Harbour Island",
+                "region": "Eleuthera",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.5,
+                    -76.634
+                ]
+            },
+            {
+                "Name": "Eleuthera - Hatchetbay",
+                "region": "Eleuthera",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.345,
+                    -76.498
+                ]
+            },
+            {
+                "Name": "Eleuthera - Lower Bogue",
+                "region": "Eleuthera",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.513,
+                    -76.657
+                ]
+            },
+            {
+                "Name": "Eleuthera-Rock Sound",
+                "region": "Eleuthera",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.901,
+                    -76.198
+                ]
+            }
+        ],
+        "Other Family Islands": [
+            {
+                "Name": "Andros-Fresh Creek",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.729,
+                    -77.782
+                ]
+            },
+            {
+                "Name": "Andros-Lowe Sound",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.132,
+                    -78.028
+                ]
+            },
+            {
+                "Name": "Andros-Mangrove Cay",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.236,
+                    -77.635
+                ]
+            },
+            {
+                "Name": "Andros-Mastic Point",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.045,
+                    -78.015
+                ]
+            },
+            {
+                "Name": "Andros-The Bluff",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.735,
+                    -77.788
+                ]
+            },
+            {
+                "Name": "Berry Island",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.61,
+                    -77.725
+                ]
+            },
+            {
+                "Name": "Bimini",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    25.724,
+                    -79.288
+                ]
+            },
+            {
+                "Name": "Cat Island",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.33,
+                    -75.455
+                ]
+            },
+            {
+                "Name": "Exuma-Black Point",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.09,
+                    -76.395
+                ]
+            },
+            {
+                "Name": "Exuma-Farmers Hill",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    23.57,
+                    -75.85
+                ]
+            },
+            {
+                "Name": "Exuma-George Town",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    23.522,
+                    -75.775
+                ]
+            },
+            {
+                "Name": "Exuma-Staniel Cay",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.172,
+                    -76.446
+                ]
+            },
+            {
+                "Name": "Inagua",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    20.954,
+                    -73.673
+                ]
+            },
+            {
+                "Name": "Long Island-Glinton",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    23.36,
+                    -75.28
+                ]
+            },
+            {
+                "Name": "Long Island-Mangrove Bush",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    23.155,
+                    -75.086
+                ]
+            },
+            {
+                "Name": "San Salvador",
+                "region": "Other Family Islands",
+                "lanStatus": "offline",
+                "lanLatency": -1,
+                "wanStatus": "offline",
+                "wanLatency": -1,
+                "lanUptime": 99.9,
+                "coords": [
+                    24.053,
+                    -74.525
+                ]
+            }
+        ]
+    }
+}

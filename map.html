@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Office Status Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <style>
+    :root {
+      --primary-color: #ffffff;
+      --font-color: #333333;
+      --accent-color: #007bff;
+      --success-color: #28a745; 
+      --error-color: #dc3545;
+      --warning-color: #ffc107;
+      --border-radius: 8px;
+      --dark-primary-color: #2a3a3a;
+      --dark-font-color: #f0e68c;
+    }
+    body, html {
+      height: 100%; margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #map { width: 100%; height: 100%; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background-color: var(--primary-color); color: var(--font-color);
+    }
+    .back-link, .map-toggle-button, .timestamp {
+      position: absolute; top: 20px; z-index: 1000;
+      background-color: white; padding: 10px 15px; border-radius: var(--border-radius);
+      text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      border: 1px solid #ccc;
+    }
+    .back-link { left: 20px; color: var(--accent-color); }
+    .map-toggle-button { right: 20px; color: var(--accent-color); cursor: pointer; }
+    .timestamp { right: 220px; color: #555; font-size: 0.9em; }
+    body.dark-map .leaflet-popup-content-wrapper, body.dark-map .leaflet-popup-tip {
+      background-color: var(--dark-primary-color); color: var(--dark-font-color);
+    }
+  </style>
+</head>
+<body>
+  <a href="/" class="back-link">← Back to Dashboard</a>
+  <div id="timestamp" class="timestamp">Loading...</div>
+  <button id="mapToggleButton" class="map-toggle-button">Switch to Dark Map 🌑</button>
+  <div id="map"></div>
+
+<script>
+let map;
+const mapMarkers = [];
+let isDarkMap = false;
+let currentTileLayer;
+
+const lightMapLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19
+});
+
+const darkMapLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 20
+});
+
+function initMap() {
+    map = L.map('map').setView([24.5, -77.0], 8);
+    currentTileLayer = lightMapLayer.addTo(map);
+}
+
+async function fetchStatus() {
+  try {
+    const res = await fetch('status.json?t=' + Date.now());
+    const data = await res.json();
+    const lastUpdated = new Date(data.lastUpdated);
+    document.getElementById('timestamp').textContent = `Last Updated: ${lastUpdated.toLocaleTimeString()}`;
+    
+    let allServers = [];
+    Object.values(data.regions).forEach(serverList => allServers.push(...serverList));
+    updateMap(allServers);
+  } catch (e) {
+    console.error("Error fetching status.json:", e);
+    document.getElementById('timestamp').textContent = "Error loading data.";
+  }
+}
+
+function updateMap(servers) {
+    mapMarkers.forEach(marker => map.removeLayer(marker));
+    mapMarkers.length = 0;
+
+    servers.forEach(s => {
+        if (s.coords && s.coords.length === 2) {
+            let color = 'var(--error-color)';
+            if (s.lanStatus === 'online' && s.wanStatus === 'online') {
+                color = 'var(--success-color)';
+            } else if (s.lanStatus === 'online' || s.wanStatus === 'online') {
+                color = 'var(--warning-color)';
+            }
+            
+            const markerBorderColor = isDarkMap ? '#fff' : '#333';
+            const marker = L.circleMarker(s.coords, {
+                radius: 8, fillColor: color, color: markerBorderColor,
+                weight: 1.5, opacity: 1, fillOpacity: 0.9
+            }).addTo(map);
+            
+            const popupContent = `
+                <b>${s.Name}</b><br>
+                --------------------<br>
+                <b>LAN:</b> ${s.lanStatus} (${s.lanLatency > 0 ? s.lanLatency + 'ms' : 'N/A'})<br>
+                <b>WAN:</b> ${s.wanStatus} (${s.wanLatency > 0 ? s.wanLatency + 'ms' : 'N/A'})<br>
+                <b>LAN Uptime (24h):</b> ${s.lanUptime.toFixed(2)}%
+            `;
+            marker.bindPopup(popupContent);
+            mapMarkers.push(marker);
+        }
+    });
+}
+
+function toggleMapTheme() {
+    map.removeLayer(currentTileLayer);
+    isDarkMap = !isDarkMap;
+    if (isDarkMap) {
+        currentTileLayer = darkMapLayer.addTo(map);
+        document.getElementById('mapToggleButton').textContent = "Switch to Light Map ☀️";
+        document.body.classList.add('dark-map');
+    } else {
+        currentTileLayer = lightMapLayer.addTo(map);
+        document.getElementById('mapToggleButton').textContent = "Switch to Dark Map 🌑";
+        document.body.classList.remove('dark-map');
+    }
+    // Re-fetch to update marker border colors
+    fetchStatus(); 
+}
+
+initMap();
+fetchStatus();
+setInterval(fetchStatus, 60000);
+document.getElementById('mapToggleButton').addEventListener('click', toggleMapTheme);
+</script>
+</body>
+</html>
